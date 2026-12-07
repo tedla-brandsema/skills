@@ -28,7 +28,7 @@ Never treat a placeholder, example, this skill, or permission for one Git operat
 
 Before non-trivial changes, read applicable `AGENTS.md` and relevant architecture, roadmap, TODO, and contributor guidance. Inspect actual code, tests, module/build structure, and Git state. Preserve unrelated user changes and local artifacts. Investigate disagreements among implementation, tests, and documentation; none is automatically correct.
 
-Identify the observable outcome, affected guarantees, exclusions, and appropriate checks. Verify that mandatory delivery tooling supports the repository and authorized branch before depending on it. Disclose incompatibilities and conflicting requirements early; do not silently bypass controls or expand product work into tooling repair.
+Identify the observable outcome, affected guarantees, exclusions, and appropriate checks. Follow [Executable acceptance checks](docs/project-governor-prompt-v3.md#executable-acceptance-checks) for required evidence and blocking outcomes. Verify that mandatory delivery tooling supports the repository and authorized branch before depending on it. Disclose incompatibilities and conflicting requirements early; do not silently bypass controls or expand product work into tooling repair.
 
 For substantial work, maintain coherent, independently reviewable slices with outcomes, dependencies, scope, relevant tests/documentation, and sensible commit boundaries. Use existing slice identifiers and status markers: `[x]` completed, reviewed, committed; `[>]` active; `[ ]` future; `[~]` partial. A small task does not need a multi-phase programme. Acceptance criteria must respect exclusions.
 

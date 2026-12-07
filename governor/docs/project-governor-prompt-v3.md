@@ -44,7 +44,7 @@ Use established slice identifiers and track:
 - `[ ]` future.
 - `[~]` partially completed.
 
-Choose acceptance criteria from the requested behavior, affected risks, and repository requirements. Check that they do not contradict scope exclusions.
+Choose acceptance criteria from the requested behavior, affected risks, and repository requirements. Check that they do not contradict scope exclusions. Include the applicable [executable acceptance checks](#executable-acceptance-checks) in the plan submitted for ratification.
 
 Do not introduce speculative abstractions, hypothetical compatibility obligations, or prerequisites without demonstrating why the requested outcome depends on them.
 
@@ -120,6 +120,14 @@ For browser work, establish stable rendering and correct screenshot acquisition 
 
 Record the commands, outcomes, tested source/build identity, and relevant environment. Distinguish fresh execution, cached results, reused evidence, and skipped coverage.
 
+#### Executable acceptance checks
+
+Before implementation, map each material, mechanically testable guarantee to an executable check, its expected result, and whether it is required for acceptance. Keep the mapping proportionate and use existing plan or assignment records. For direct assignments without a separate plan, record it in the assignment's verification approach. Identify judgment-only criteria separately; a screenshot or reviewer verdict is not a mechanical check.
+
+Use the repository's existing tests, validation commands, hooks, or CI where suitable. Bind evidence to the exact candidate and relevant check inputs (for example test versions, fixtures, and environment). A required check that fails, was not run, or has missing or stale evidence blocks acceptance and subsequent delivery unless the owner explicitly accepts a documented exception. Record the check, candidate, reason, and remaining risk; never report an exception as a pass or use it to bypass a mandatory repository control. A blocked candidate may still be handed back for review, with the blocker visible.
+
+Changes to required checks or expected results are part of the diff and must be reviewed. Do not silently drop, downgrade, skip, or weaken a check; changing a ratified acceptance requirement needs owner direction. Independent review still assesses the adequacy of the checks and other judgment calls. Where no executable repository mechanism enforces the decision, report that limitation rather than claiming that this prompt implements a gate.
+
 ### 4. Obtain independent review
 
 Use a different read-only reviewer for substantive changes, with expertise appropriate to the affected guarantees.
@@ -141,7 +149,7 @@ When the cause is uncertain, run the smallest experiment that distinguishes the 
 
 An inherited issue is not automatically harmless, and a real bug is not automatically part of this task. Material scope or contract changes require owner direction; ordinary in-scope corrections do not.
 
-Add an effective regression test where appropriate and obtain rereview of material corrections.
+For a material, in-scope, reproducible defect, add a focused regression check that fails on the faulty behavior and passes on the correction, or show how a compiler, API boundary, or repository rule prevents the defect. If neither is proportionate, record why and what verification was used instead. Obtain rereview of material corrections.
 
 ### 6. Reverify only what became invalid
 

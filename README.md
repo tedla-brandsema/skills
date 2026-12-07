@@ -3,7 +3,7 @@
 Governor is a prompt-driven Agent Skill for governed engineering delivery, independent candidate review, and assignment drafting.
 
 - [Skill instructions](governor/SKILL.md)
-- [Canonical Project Governor Prompt v3](governor/docs/project-governor-prompt-v3.md), preserved verbatim from the owner's source
+- [Canonical Project Governor Prompt v3](governor/docs/project-governor-prompt-v3.md)
 - [Assignment templates](governor/references/assignment-templates.md) for reviewer and prompt-writer handoffs
 - [Changelog](CHANGELOG.md)
 
@@ -11,7 +11,7 @@ Invoke `$governor` in Codex or `/governor` in Claude Code with the repository, r
 
 For a reviewer or prompt-writer handoff, ask Governor to review a named candidate, draft the next assignment, or do both. A review is read-only. The owner supplies any ratification and authority needed for the next assignment.
 
-The skill uses the agent's available tools and the target repository's own checks. It requires no Governor executable, workflow engine, dashboard, observation database, or qualification framework.
+The skill uses the agent's available tools and the target repository's own checks. [Executable acceptance checks](governor/docs/project-governor-prompt-v3.md#executable-acceptance-checks) define what blocks acceptance; mechanical enforcement comes from the repository's existing tooling, not from the skill itself. No separate Governor executable or qualification framework is required.
 
 ## Local installations
 

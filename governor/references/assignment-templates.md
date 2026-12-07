@@ -15,6 +15,8 @@ Use these prompts to hand off a defined assignment to Governor or to an independ
 
 Templates 1–5 cover the usual handoffs. Use 6–8 when the work calls for a distinct assignment. Governor can review, correct, and commit within an authorized implementation run. The owner ratifies the plan or accepts the exact candidate when required. Carry the recorded decision into the next assignment.
 
+For planning, implementation, rework, and review, use the canonical [Executable acceptance checks](../docs/project-governor-prompt-v3.md#executable-acceptance-checks). Populate the applicable field below rather than inventing a second policy or verification system.
+
 When drafting, fill in the actual repository, candidate identity, evidence, settled decisions, exclusions, and stop point. Use `None` for absent permissions and mark missing facts or owner decisions as pending. Record only authority the owner has granted. If a required grant or decision is missing, label the draft pending and state what it needs. A review verdict can support a handoff but carries no grant of authority. Route material findings on a plan to Planning Revision and those on an implementation candidate to Implementation Rework. Use Commit or Integration and Publication only for the exact candidate and operations the owner has approved.
 
 ## 1. Planning
@@ -33,6 +35,8 @@ Use your installed Governor skill. Prepare a planning candidate for owner ratifi
 - Exclusions — [OUT-OF-SCOPE WORK]
 
 Read applicable `AGENTS.md`, architecture, roadmap, TODO, existing plans, code, and tests. Inspect Git state and relevant history. Establish what is implemented, the last accepted boundary, and the next roadmap item. Reconcile conflicting or stale records with current evidence.
+
+- Verification approach: guarantees, checks, expected results, blocking status, and judgment-only criteria — [PLANNED CHECKS OR PENDING]
 
 Identify reusable capabilities, acceptance criteria, architectural constraints, and protected guarantees. Investigate material uncertainties with authorized, bounded, non-destructive probes. Propose the smallest coherent slice sequence, with dependencies, acceptance conditions, verification, independent review, documentation, risks, and unresolved decisions. Reconcile it with existing ratified plans. Obtain proportionate independent review and address in-scope findings. Preserve material disagreements for the owner.
 
@@ -85,6 +89,7 @@ Use your installed Governor skill. Deliver the authorized scope autonomously thr
 - Repository — [PATH]
 - Requested outcome and acceptance criteria — [OBSERVABLE OUTCOME AND CRITERIA]
 - Ratified plan and owner decision — [PATH, VERSION OR COMMIT, DECISION REFERENCE]
+- Applicable acceptance checks — [RATIFIED PLAN SECTION OR ASSIGNMENT CHECKS]
 - Authorized task, slices, or phase — [EXACT SCOPE AND TERMINAL BOUNDARY]
 - Expected working branch and starting HEAD — [BASELINE]
 - Settled architectural decisions and exclusions — [DECISIONS AND EXCLUSIONS]
@@ -119,6 +124,7 @@ Use your installed Governor skill. Correct the identified findings within the ex
 - Affected slice or phase — [IDENTIFIER]
 - Accepted requirements — [PLAN OR CONTRACT]
 - Review findings and owner feedback — [EXACT FINDINGS AND EVIDENCE]
+- Affected acceptance checks — [REFERENCES, INCLUDING EXPECTED REGRESSION EVIDENCE]
 
 Inspect the actual diff, relevant code and tests, and original evidence. Classify each finding as an in-scope product defect, a test or verification defect, an environment or tooling failure, an inherited issue, or a scope or architecture decision for the owner. Use a small discriminating experiment where the cause is uncertain.
 
@@ -198,8 +204,9 @@ Apply the review standard in Project Governor Prompt v3 where available. Keep th
 - Exact candidate — [PLAN PATH AND VERSION, STAGED DIFF, BRANCH AND HEAD, OR COMMIT RANGE]
 - Requirements — [REQUESTED OUTCOME, ACCEPTANCE CRITERIA, SETTLED DECISIONS, EXCLUSIONS]
 - Claimed verification — [EVIDENCE REFERENCES]
+- Required checks and any recorded owner exceptions — [PLAN OR ASSIGNMENT REFERENCES]
 
-Inspect the identified candidate and relevant repository state directly. For a plan, assess the baseline, feasibility, architecture, scope, dependencies, and coverage of the acceptance criteria. For implementation, assess correctness, architecture and dependency direction, security and data integrity, ownership and concurrency, error behavior, regression coverage, documentation, and unintended changes where relevant. Verify that evidence applies to the candidate and covers the affected requirements.
+Inspect the identified candidate and relevant repository state directly. For a plan, assess the baseline, feasibility, architecture, scope, dependencies, and coverage of the acceptance criteria. For implementation, assess correctness, architecture and dependency direction, security and data integrity, ownership and concurrency, error behavior, regression coverage, documentation, and unintended changes where relevant. Verify that evidence applies to the candidate and covers the affected requirements. Report missing, failed, or stale required evidence as blocking unless there is an applicable explicit owner exception; do not report an exception as a pass.
 
 For each material finding, report the affected requirement, severity, exact source evidence or reproducible observation, and smallest suitable correction. Distinguish candidate defects, inherited issues, unsupported assumptions, and optional improvements. Keep files, tests, plans, the Git index, and commits read-only. Identify verification gaps if the necessary evidence is unavailable within that boundary.
 
